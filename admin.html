@@ -131,8 +131,8 @@
 <div class="modal" id="customerModal"><div class="modal-card"><div class="modal-head"><h3 id="customerModalTitle">Покупатель</h3><button class="btn light" onclick="closeCustomerModal()">×</button></div><div id="customerModalBody"></div></div></div>
 <div class="modal" id="refundModal"><div class="modal-card" style="width:min(480px,100%)"><div class="modal-head"><h3>Возврат</h3><button class="btn light" onclick="refundModal.classList.remove('open')">×</button></div><input id="refundSaleId" type="hidden"><div class="field" style="margin-top:14px"><label>Сумма возврата, ₸</label><input id="refundAmount" type="number" min="1"></div><div class="field" style="margin-top:10px"><label>Комментарий</label><input id="refundNote" placeholder="Причина возврата"></div><button class="btn danger" style="margin-top:12px;width:100%" onclick="submitRefund()">Оформить возврат</button></div></div>
 
-<script src="config.js?v=202612261645"></script>
-<script src="assets/core.js?v=202612261645"></script>
+<script src="config.js?v=202612261648"></script>
+<script src="assets/core.js?v=202612261648"></script>
 <script>
 let CUSTOMERS=[],DASHBOARD=null,COURSE_CATALOG=[],SALES=[],ADMIN_OK=false,ADMIN_TOKEN=sessionStorage.getItem("pbb_admin_token")||"";
 

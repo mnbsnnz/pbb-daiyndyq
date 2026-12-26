@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const { T, L } = PBB, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const box = $("#loginBox"), form = box.querySelector("form"), quiz = $("#quiz"), buy = $("[data-buy]");
+  const box = $("#loginBox"), form = box.querySelector("form"), quiz = $("#quiz"), buy = $$("[data-buy],[data-wa]");
   let price = 0, i = 0, picks = [];
 
   function draw() {
@@ -20,7 +20,7 @@
       return;
     }
     const q = DEMO[i], p = picks[i], a = q.answer[0];
-    quiz.innerHTML = `<div class="demo-top"><span>${i + 1} / ${n}</span><span>${L(q.topic)}</span></div><div class="demo-bar"><i style="width:${(i + (p ? 1 : 0)) / n * 100}%"></i></div>
+    quiz.innerHTML = `<div class="demo-top"><span>Информатика · ${i + 1} / ${n}</span><span>${L(q.topic)}</span></div><div class="demo-bar"><i style="width:${(i + (p ? 1 : 0)) / n * 100}%"></i></div>
       <h3 lang="kk">${q.html}</h3>${q.extra || ""}
       <div class="opts" lang="kk">${q.options.map(o => `<button type="button" data-v="${o.v}" ${p ? "disabled" : ""} class="${p ? (o.v === a ? "right" : o.v === p ? "wrong" : "") : ""}"><b>${o.v}</b><span>${o.html}</span></button>`).join("")}</div>
       ${p ? `<div class="expl" role="status"><strong class="${p === a ? "ok" : "bad"}">${p === a ? T("Дұрыс", "Верно") : T("Қате", "Неверно")}</strong>${q.explain || ""}</div><button type="button" class="btn dark" data-next>${i < n - 1 ? T("Келесі сұрақ", "Следующий вопрос") : T("Нәтижені көру", "Посмотреть результат")}</button>` : ""}`;
@@ -47,7 +47,7 @@
     b.disabled = false;
     if (err) m.textContent = err; else location.href = "kabinet.html";
   });
-  if (PBB_CONFIG.whatsapp) buy.href = PBB_CONFIG.whatsapp; else buy.remove();
+  buy.forEach(a => { if (PBB_CONFIG.whatsapp) a.href = PBB_CONFIG.whatsapp; else a.remove(); });
   draw();
   PBB.rpc("get_catalog").then(c => { price = Number(((c || []).find(x => x.code === "INFORMATICS") || {}).price) || 0; draw(); }).catch(() => {}); // no price shown without the database
 })();

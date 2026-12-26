@@ -183,7 +183,7 @@
     document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === LANG));
     document.querySelectorAll("[data-mode]").forEach(b => { b.textContent = u(b.dataset.mode); b.classList.toggle("on", b.dataset.mode === MODE); });
     if (!C) return;
-    document.title = `${L(C.title)} - ПББ Информатика`;
+    document.title = `${L(C.title)} - ПББ Дайындық`;
     $("kicker").textContent = LANG === "ru" ? "Подготовка к ОЗП" : "ПББ-ға дайындық";
     $("title").textContent = L(C.title);
     const nq = C.sections.reduce((a, s) => a + tests(s).reduce((b, t) => b + t.questions.length, 0), 0);

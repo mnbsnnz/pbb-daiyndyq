@@ -70,7 +70,7 @@
     const name = ACCESS_SESSION.customer_name || T("Пайдаланушы", "Пользователь"), ai = accessInfo();
     const item = (key, label, badge) => `<button type="button" class="${active === key ? "on" : ""}" data-go="${key}"><i>${ICON[key]}</i><span>${label}</span>${badge ? `<b class="mpc-badge">${badge}</b>` : ""}</button>`;
     return `<aside class="magist-lms-side mpc-side">
-      <div class="mpc-brand"><img src="assets/icon.svg" alt=""><span>ПББ <b>Информатика</b></span></div>
+      <div class="mpc-brand"><img src="assets/icon.svg" alt=""><span>ПББ <b>Дайындық</b></span></div>
       <div class="mpc-me"><span class="mpc-ava">${E(initialsOf(name))}</span><span><b>${E(name)}</b><small>${T(`${ai.days} күн қалды`, `Осталось ${ai.days} дн.`)}</small></span></div>
       <nav class="mpc-nav">
         ${item("profile", T("Профиль", "Профиль"))}
@@ -87,7 +87,7 @@
   }
   const shell = (active, inner) => `<div class="magist-lms-shell mpc">${sidebar(active)}<div class="mpc-shade" data-act="menu"></div>
       <main class="magist-lms-main mpc-main">
-        <div class="mpc-top"><button type="button" class="mpc-burger" data-act="menu" aria-label="${T("Мәзір", "Меню")}">${ICON.menu}</button><span class="mpc-top-brand">ПББ <b>Информатика</b></span>${langSeg()}</div>
+        <div class="mpc-top"><button type="button" class="mpc-burger" data-act="menu" aria-label="${T("Мәзір", "Меню")}">${ICON.menu}</button><span class="mpc-top-brand">ПББ <b>Дайындық</b></span>${langSeg()}</div>
         ${inner}
       </main></div>`;
   const head = (title, sub) => `<div class="mpc-head"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`;
@@ -325,7 +325,7 @@
     const code = decodeURIComponent(arg || ""), isCourse = tab === "course" && ACCESS_SESSION.courses.includes(code);
     const pages = { profile: pageProfile, courses: pageCourses, mistakes: pageMistakes, progress: pageProgress };
     root.innerHTML = shell(isCourse ? "courses" : pages[tab] ? tab : "profile", isCourse ? pageCourse(code) : (pages[tab] || pageProfile)());
-    document.title = `${root.querySelector("h1").textContent} - ПББ Информатика`;
+    document.title = `${root.querySelector("h1").textContent} - ПББ Дайындық`;
     if (isCourse) PBB.log("course_open", { course: code, label: courseTitle(code) });
   }
   const errorCard = text => { root.innerHTML = `<div class="mpc-loading err"><div style="text-align:center;padding:20px">${text}<br><br><button type="button" class="mpc-btn" data-act="reload" style="background:#7a0e20;color:#fff">${T("Қайталау", "Повторить")}</button></div></div>`; };

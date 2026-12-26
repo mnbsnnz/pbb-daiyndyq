@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>ПББ Информатика - админ</title>
+<title>ПББ Дайындық - админ</title>
 <link rel="icon" href="assets/icon.svg">
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#7c8799;--line:#e5e9f0;--blue:#7a0e20;--blue2:#f6e9eb;--red:#c63f59;--redbg:#fff1f3;--green:#16845f;--greenbg:#edf9f4;--amber:#a56a00;--amberbg:#fff7e6;--shadow:0 10px 30px rgba(28,39,64,.06)}
@@ -41,7 +41,7 @@
 
 <div id="adminView" class="shell hidden">
 <aside id="sidebar" class="sidebar">
-  <div class="brand"><small>ПББ ИНФОРМАТИКА</small>Бизнес-панель</div>
+  <div class="brand"><small>ПББ ДАЙЫНДЫҚ</small>Бизнес-панель</div>
   <nav class="nav">
     <button class="active" data-page="home" onclick="goPage('home',this)">⌂ Главная</button>
     <button data-page="customers" onclick="goPage('customers',this)">👥 Покупатели</button>
@@ -298,7 +298,7 @@ function pills(a){return(a||[]).map(x=>`<span class="pill">${escapeHtml(x)}</spa
 function money(v){return`${Number(v||0).toLocaleString("ru-RU")} ₸`}
 function formatDate(v){if(!v)return"-";try{return new Date(v).toLocaleDateString("ru-RU")}catch{return v}}
 function toDateInput(v){if(!v)return"";const d=new Date(v);if(Number.isNaN(d.getTime()))return"";const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);return local.toISOString().slice(0,10)}
-function welcomeText(code){return `Сәлеметсіз бе! ПББ Информатика курсына қолжетімділік ашылды.\n\nКіру коды: ${code}\nКабинет: ${new URL("kabinet.html",location.href).href}\n\nКод 4 құрылғыда ашылады және 18 ай жұмыс істейді. Оны басқа адамға бермеңіз.`}
+function welcomeText(code){return `Сәлеметсіз бе! ПББ-ға дайындық курсына қолжетімділік ашылды.\n\nКіру коды: ${code}\nКабинет: ${new URL("kabinet.html",location.href).href}\n\nКод 4 құрылғыда ашылады және 18 ай жұмыс істейді. Оны басқа адамға бермеңіз.`}
 function copyText(t){navigator.clipboard?.writeText(t)}
 function escapeHtml(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
 function escapeJs(v){return String(v??"").replaceAll("\\","\\\\").replaceAll("'","\\'")}

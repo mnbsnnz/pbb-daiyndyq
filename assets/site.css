@@ -90,4 +90,4 @@ dialog .close{position:absolute;top:16px;right:16px;width:38px;height:38px;borde
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .demo-top span:first-child{white-space:nowrap}.demo-top span:last-child{text-align:right}
 @media(max-width:860px){.more{flex-direction:column;align-items:stretch;padding:22px}.more .btn{text-align:center}}
-.hero-stats b{white-space:nowrap}@media(max-width:600px){.hero-stats b{font-size:20px}}
+.hero-stats b{white-space:nowrap}@media(max-width:600px){.hero-stats b{font-size:21px}.hero-stats .ic{display:none}}
